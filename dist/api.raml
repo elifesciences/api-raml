@@ -1773,58 +1773,6 @@ traits:
                                     displayName: Complete
                                     value: !include samples/promotional-collection/v2/complete.json
 
-/recommendations/{type}/{id}:
-    type: collection
-    description: |
-        Recommendations
-    uriParameters:
-        type:
-            description: |
-                Content type.
-            type: string
-            enum:
-              - article
-        id:
-            description: |
-                Content ID.
-            type: string
-    get:
-        description: |
-            Get a list of recommendations.
-        is:
-          - paged: { resources: Recommendations }
-        responses:
-            200:
-                body:
-                    application/vnd.elife.recommendations+json;version=2:
-                        schema: !include model/recommendations.v2.json
-                        examples:
-                            paginated:
-                                displayName: First page
-                                description: |
-                                    List is split over two pages.
-                                value: !include samples/recommendations/v2/first-page.json
-                            empty:
-                                displayName: Empty list
-                                description: |
-                                    Demonstration of the list being empty (the first page will always return a valid result).
-                                value: !include samples/recommendations/v2/empty.json
-
-                    application/vnd.elife.recommendations+json;version=3:
-                        (experimental):
-                        schema: !include model/recommendations.v3.json
-                        examples:
-                            paginated:
-                                displayName: First page
-                                description: |
-                                    List is split over two pages.
-                                value: !include samples/recommendations/v3/first-page.json
-                            empty:
-                                displayName: Empty list
-                                description: |
-                                    Demonstration of the list being empty (the first page will always return a valid result).
-                                value: !include samples/recommendations/v3/empty.json
-
 /reviewed-preprints:
     type: collection
     description: |
